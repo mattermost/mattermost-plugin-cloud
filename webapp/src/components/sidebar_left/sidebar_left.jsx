@@ -53,7 +53,7 @@ const getStyle = makeStyleFromTheme((theme) => {
         border: 'none',
         background: 'none',
         cursor: 'pointer',
-        textAlign: 'left',
+        textAlign: 'center',
         marginBottom: '10px',
         width: '100%',
     };
