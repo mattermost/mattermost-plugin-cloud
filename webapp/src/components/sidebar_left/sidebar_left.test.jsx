@@ -104,5 +104,22 @@ describe('SidebarLeft', () => {
         expect(link).toHaveStyle('display: block');
         expect(link).toHaveStyle('margin-bottom: 10px');
         expect(link).toHaveStyle('width: 100%');
+        expect(link).toHaveStyle('text-align: center');
+    });
+
+    it('should stack the button in a flex column container', () => {
+        const {container} = render(
+            <SidebarLeft
+                id={id}
+                installs={installs}
+                actions={actions}
+                showRHS={showRHS}
+                theme={theme}
+            />,
+        );
+
+        const wrapper = container.querySelector('.CloudPlugin__SidebarLeft');
+        expect(wrapper).toHaveStyle('display: flex');
+        expect(wrapper).toHaveStyle('flex-direction: column');
     });
 });

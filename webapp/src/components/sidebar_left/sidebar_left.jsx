@@ -13,7 +13,10 @@ const SidebarLeft = ({id, installs, actions, showRHS, theme}) => {
     const style = getStyle(theme);
 
     return (
-        <div className='CloudPlugin__SidebarLeft'>
+        <div
+            className='CloudPlugin__SidebarLeft'
+            style={style.container}
+        >
             <WithTooltip
                 id='yourCloudInstallationsToolTip'
                 title='Your Cloud installations'
@@ -22,7 +25,7 @@ const SidebarLeft = ({id, installs, actions, showRHS, theme}) => {
                 <button
                     type='button'
                     data-testid={'yourCloudInstallationsTestId'}
-                    style={style}
+                    style={style.button}
                     onClick={() => {
                         showRHS(true);
                     }}
@@ -47,15 +50,24 @@ SidebarLeft.propTypes = {
 
 const getStyle = makeStyleFromTheme((theme) => {
     return {
-        color: changeOpacity(theme.sidebarText, 0.6),
-        display: 'block',
-        padding: 0,
-        border: 'none',
-        background: 'none',
-        cursor: 'pointer',
-        textAlign: 'center',
-        marginBottom: '10px',
-        width: '100%',
+
+        // WithTooltip may wrap the button, so stack at the container level
+        // instead of relying on the button's own display and width.
+        container: {
+            display: 'flex',
+            flexDirection: 'column',
+        },
+        button: {
+            color: changeOpacity(theme.sidebarText, 0.6),
+            display: 'block',
+            padding: 0,
+            border: 'none',
+            background: 'none',
+            cursor: 'pointer',
+            textAlign: 'center',
+            marginBottom: '10px',
+            width: '100%',
+        },
     };
 });
 
